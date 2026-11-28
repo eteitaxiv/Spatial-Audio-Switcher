@@ -2,8 +2,8 @@
 
 ;
 ; This is a simple AutoHotkey v2.0 tray application to change
-; spatial audio formats, default formats, exclusivity and speaker
-; configurations. It also has links to various connected applications.
+; spatial audio formats and exclusivity. It also has links to
+; various connected applications.
 ;
 ; This very simple tray application wouldn't be possible without
 ; awesome applications of Nir Sofer, Chris Mallet and others.  
@@ -28,14 +28,10 @@
 ; thread completes, allowing it to stay running in an idle state.
 Persistent
 
-; Set default audio device to non-spatial sound, default 
-; speaker configuration to stereo, default format to 16 Bit 44100 Hz
-; and don't allow applications to take exclusive control of the device.
-; Change the defaults as needed, you can learn about speaker configurations from here: 
-; https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/mapping-stream-formats-to-speaker-configurations
+; Set default audio device to non-spatial sound and don't allow
+; applications to take exclusive control of the device.
+; Change the defaults as needed.
 Run "Resources\svcl.exe /SetSpatial `"DefaultRenderDevice`" `"`"", , "Hide"
-Run "Resources\svcl.exe /SetSpeakersConfig `"DefaultRenderDevice`" 0x3 0x3 0x3", , "Hide"
-Run "Resources\svcl.exe /SetDefaultFormat `"DefaultRenderDevice`" 16 44100", , "Hide"
 Run "Resources\svcl.exe /SetAllowExclusive `"DefaultRenderDevice`" 0", , "Hide"
 
 ; We are going to use two main tray menus. One simple and 
@@ -69,14 +65,7 @@ A_IconTip := "Spatial Audio Switcher"
 	; This is for the detailed tray menu.
 		Exclusivity := Menu()
 
-	; This will create a submenu for the detailed tray menu to change default format of the device.
-	; I have only added 16 bit 44100 Hz, 16 bit 48000 Hz, 16 bit 96000 Hz, 16 bit 192000 Hz,
-	; 24 bit 44100 Hz, 24 bit 48000 Hz, 24 bit 96000 Hz, 24 bit 192000 Hz.
-		DefaultFormat := Menu()
 		
-	; Now we will create a sub-menu to control speaker configurations
-	; between Stereo, 5.1 and 7.1. This will stay in both tray menus.
-		Configuration := Menu()
 		
 	; Finally we will create a submenu to open spatial audio apps,
 	; Dolby Access and DTS Sound Unbound. This will only stay within 
@@ -199,145 +188,6 @@ A_IconTip := "Spatial Audio Switcher"
 		Exclusivity.Check "&Not Exclusive"
 		}
 		
-	; Function to set the default speaker configuration to stereo.
-		Stereo(*)
-		{
-		Run "Resources\svcl.exe /SetSpeakersConfig `"DefaultRenderDevice`" 0x3 0x3 0x3", , "Hide"
-		Configuration.Check "&Stereo"
-		Configuration.Uncheck "&Five-point One"
-		Configuration.Uncheck "S&even-point One"
-		}
-		
-	; Function to set the default speaker configuration to 5.1.
-		FivePointOne(*)
-		{
-		Run "Resources\svcl.exe /SetSpeakersConfig `"DefaultRenderDevice`" 0x3f 0x3f 0x3f", , "Hide"
-		Configuration.Uncheck "&Stereo"
-		Configuration.Check "&Five-point One"
-		Configuration.Uncheck "S&even-point One"
-		}
-	
-	; Function to set the default speaker configuration to 7.1.
-		SevenPointOne(*)
-		{
-		Run "Resources\svcl.exe /SetSpeakersConfig `"DefaultRenderDevice`" 0x63f 0x63f 0x63f", , "Hide"
-		Configuration.Uncheck "&Stereo"
-		Configuration.Uncheck "&Five-point One"
-		Configuration.Check "S&even-point One"
-		}
-		
-	; Function to set the default format to 16 bit, 44100 Hz.
-		df1644(*)
-		{
-		Run "Resources\svcl.exe /SetDefaultFormat `"DefaultRenderDevice`" 16 44100", , "Hide"
-		DefaultFormat.Check "16 Bit, 44100 Hz"
-		DefaultFormat.Uncheck "16 Bit, 48000 Hz"
-		DefaultFormat.Uncheck "16 Bit, 96000 Hz"
-		DefaultFormat.Uncheck "16 Bit, 192000 Hz"
-		DefaultFormat.Uncheck "24 Bit, 44100 Hz"
-		DefaultFormat.Uncheck "24 Bit, 48000 Hz"
-		DefaultFormat.Uncheck "24 Bit, 96000 Hz"
-		DefaultFormat.Uncheck "24 Bit, 192000 Hz"
-		}
-		
-	; Function to set the default format to 16 bit, 48000 Hz.
-		df1648(*)
-		{
-		Run "Resources\svcl.exe /SetDefaultFormat `"DefaultRenderDevice`" 16 48000", , "Hide"
-		DefaultFormat.Uncheck "16 Bit, 44100 Hz"
-		DefaultFormat.Check "16 Bit, 48000 Hz"
-		DefaultFormat.Uncheck "16 Bit, 96000 Hz"
-		DefaultFormat.Uncheck "16 Bit, 192000 Hz"
-		DefaultFormat.Uncheck "24 Bit, 44100 Hz"
-		DefaultFormat.Uncheck "24 Bit, 48000 Hz"
-		DefaultFormat.Uncheck "24 Bit, 96000 Hz"
-		DefaultFormat.Uncheck "24 Bit, 192000 Hz"
-		}
-		
-	; Function to set the default format to 16 bit, 96000 Hz.
-		df1696(*)
-		{
-		Run "Resources\svcl.exe /SetDefaultFormat `"DefaultRenderDevice`" 16 96000", , "Hide"
-		DefaultFormat.Uncheck "16 Bit, 44100 Hz"
-		DefaultFormat.Uncheck "16 Bit, 48000 Hz"
-		DefaultFormat.Check "16 Bit, 96000 Hz"
-		DefaultFormat.Uncheck "16 Bit, 192000 Hz"
-		DefaultFormat.Uncheck "24 Bit, 44100 Hz"
-		DefaultFormat.Uncheck "24 Bit, 48000 Hz"
-		DefaultFormat.Uncheck "24 Bit, 96000 Hz"
-		DefaultFormat.Uncheck "24 Bit, 192000 Hz"
-		}
-		
-	; Function to set the default format to 16 bit, 192000 Hz.
-		df16192(*)
-		{
-		Run "Resources\svcl.exe /SetDefaultFormat `"DefaultRenderDevice`" 16 192000", , "Hide"
-		DefaultFormat.Uncheck "16 Bit, 44100 Hz"
-		DefaultFormat.Uncheck "16 Bit, 48000 Hz"
-		DefaultFormat.Uncheck "16 Bit, 96000 Hz"
-		DefaultFormat.Check "16 Bit, 192000 Hz"
-		DefaultFormat.Uncheck "24 Bit, 44100 Hz"
-		DefaultFormat.Uncheck "24 Bit, 48000 Hz"
-		DefaultFormat.Uncheck "24 Bit, 96000 Hz"
-		DefaultFormat.Uncheck "24 Bit, 192000 Hz"
-		}
-		
-	; Function to set the default format to 24 bit, 44100 Hz.
-		df2444(*)
-		{
-		Run "Resources\svcl.exe /SetDefaultFormat `"DefaultRenderDevice`" 24 44100", , "Hide"
-		DefaultFormat.Uncheck "16 Bit, 44100 Hz"
-		DefaultFormat.Uncheck "16 Bit, 48000 Hz"
-		DefaultFormat.Uncheck "16 Bit, 96000 Hz"
-		DefaultFormat.Uncheck "16 Bit, 192000 Hz"
-		DefaultFormat.Check "24 Bit, 44100 Hz"
-		DefaultFormat.Uncheck "24 Bit, 48000 Hz"
-		DefaultFormat.Uncheck "24 Bit, 96000 Hz"
-		DefaultFormat.Uncheck "24 Bit, 192000 Hz"
-		}
-	
-	; Function to set the default format to 24 bit, 48000 Hz.
-		df2448(*)
-		{
-		Run "Resources\svcl.exe /SetDefaultFormat `"DefaultRenderDevice`" 24 48000", , "Hide"
-		DefaultFormat.Uncheck "16 Bit, 44100 Hz"
-		DefaultFormat.Uncheck "16 Bit, 48000 Hz"
-		DefaultFormat.Uncheck "16 Bit, 96000 Hz"
-		DefaultFormat.Uncheck "16 Bit, 192000 Hz"
-		DefaultFormat.Uncheck "24 Bit, 44100 Hz"
-		DefaultFormat.Check "24 Bit, 48000 Hz"
-		DefaultFormat.Uncheck "24 Bit, 96000 Hz"
-		DefaultFormat.Uncheck "24 Bit, 192000 Hz"
-		}
-		
-	; Function to set the default format to 24 bit, 96000 Hz.
-		df2496(*)
-		{
-		Run "Resources\svcl.exe /SetDefaultFormat `"DefaultRenderDevice`" 24 96000", , "Hide"
-		DefaultFormat.Uncheck "16 Bit, 44100 Hz"
-		DefaultFormat.Uncheck "16 Bit, 48000 Hz"
-		DefaultFormat.Uncheck "16 Bit, 96000 Hz"
-		DefaultFormat.Uncheck "16 Bit, 192000 Hz"
-		DefaultFormat.Uncheck "24 Bit, 44100 Hz"
-		DefaultFormat.Uncheck "24 Bit, 48000 Hz"
-		DefaultFormat.Check "24 Bit, 96000 Hz"
-		DefaultFormat.Uncheck "24 Bit, 192000 Hz"
-		}
-		
-	; Function to set the default format to 24 bit, 192000 Hz.
-		df24192(*)
-		{
-		Run "Resources\svcl.exe /SetDefaultFormat `"DefaultRenderDevice`" 24 192000", , "Hide"
-		DefaultFormat.Uncheck "16 Bit, 44100 Hz"
-		DefaultFormat.Uncheck "16 Bit, 48000 Hz"
-		DefaultFormat.Uncheck "16 Bit, 96000 Hz"
-		DefaultFormat.Uncheck "16 Bit, 192000 Hz"
-		DefaultFormat.Uncheck "24 Bit, 44100 Hz"
-		DefaultFormat.Uncheck "24 Bit, 48000 Hz"
-		DefaultFormat.Uncheck "24 Bit, 96000 Hz"
-		DefaultFormat.Check "24 Bit, 192000 Hz"
-		}
-		
 	; Function to reload the Spatial Audio Switcher.
 	; It loads the default settings.
 		Restart(*)
@@ -350,8 +200,6 @@ A_IconTip := "Spatial Audio Switcher"
 		Exit(*)
 		{
 		Run "Resources\svcl.exe /SetSpatial `"DefaultRenderDevice`" `"`"", , "Hide"
-		Run "Resources\svcl.exe /SetSpeakersConfig `"DefaultRenderDevice`" 0x3 0x3 0x3", , "Hide"
-		Run "Resources\svcl.exe /SetDefaultFormat `"DefaultRenderDevice`" 16 44100", , "Hide"
 		Run "Resources\svcl.exe /SetAllowExclusive `"DefaultRenderDevice`" 0", , "Hide"
 		Sleep 0
 		ExitApp
@@ -389,23 +237,6 @@ A_IconTip := "Spatial Audio Switcher"
 		Settings.Add "&Modern", Modern
 		Settings.Add "&Traditional", Traditional
 
-		; Configuration submenu.
-		Tray.Add "Speaker &Configuration", Configuration
-		Configuration.Add "&Stereo", Stereo
-		Configuration.Add "&Five-point One", FivePointOne
-		Configuration.Add "S&even-point One", SevenPointOne
-		
-		; Default Format submenu.
-		Tray.Add "Default &Format", DefaultFormat
-		DefaultFormat.Add "16 Bit, 44100 Hz", df1644
-		DefaultFormat.Add "16 Bit, 48000 Hz", df1648
-		DefaultFormat.Add "16 Bit, 96000 Hz", df1696
-		DefaultFormat.Add "16 Bit, 192000 Hz", df16192
-		DefaultFormat.Add "24 Bit, 44100 Hz", df2444
-		DefaultFormat.Add "24 Bit, 48000 Hz", df2448
-		DefaultFormat.Add "24 Bit, 96000 Hz", df2496
-		DefaultFormat.Add "24 Bit, 192000 Hz", df24192
-		
 		; Exclusivity submenu
 		Tray.Add "&Exclusivity", Exclusivity
 		Exclusivity.Add "&Exclusive", Exclusive
@@ -447,10 +278,6 @@ A_IconTip := "Spatial Audio Switcher"
 		; A Seperator
 		SpatialMenu.Add
 		
-		; Speaker configuration. This is important enough to stay
-		; within the simple tray menu.
-		SpatialMenu.Add "Speaker &Configuration", Configuration
-		
 		; Shortcuts to spatial audio applications.
 		SpatialMenu.Add "&Applications", SpatialApps
 		SpatialApps.Add "&Dolby Access", DolbyAccess
@@ -461,17 +288,6 @@ A_IconTip := "Spatial Audio Switcher"
 ; Now we will make tray menu show our default settings.
 Exclusivity.Uncheck "&Exclusive"
 Exclusivity.Check "&Not Exclusive"
-Configuration.Check "&Stereo"
-Configuration.Uncheck "&Five-point One"
-Configuration.Uncheck "S&even-point One"
-DefaultFormat.Check "16 Bit, 44100 Hz"
-DefaultFormat.Uncheck "16 Bit, 48000 Hz"
-DefaultFormat.Uncheck "16 Bit, 96000 Hz"
-DefaultFormat.Uncheck "16 Bit, 192000 Hz"
-DefaultFormat.Uncheck "24 Bit, 44100 Hz"
-DefaultFormat.Uncheck "24 Bit, 48000 Hz"
-DefaultFormat.Uncheck "24 Bit, 96000 Hz"
-DefaultFormat.Uncheck "24 Bit, 192000 Hz"
 
 ; Now we will make the simple tray menu the default.
 ; This is needed to open it with one left click to the tray icon.

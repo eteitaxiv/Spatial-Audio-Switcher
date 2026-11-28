@@ -1,5 +1,5 @@
 # Spatial Audio Switcher
-This is a simple AutoHotkey v2.0 tray application to change spatial audio formats, default formats, exclusivity and speaker configurations. It also has links to various connected applications.
+This is a simple AutoHotkey v2.0 tray application to change spatial audio formats and exclusivity. It also has links to various connected applications.
 
 This very simple tray application wouldn't be possible without awesome work of Nir Sofer, Chris Mallet and others. So all thanks should go to them.
 
@@ -14,9 +14,7 @@ To run the script you need to install [AutoHotkey v2](https://www.autohotkey.com
 * Provides a menu to choose between Windows Sonic for Headphones, Dolby Atmos for Headphones, DTS Headphone:X or disable spatial audio.
 * Provides a menu to easily access Dolby Access and DTS Sound Unbound.
 * Provides a menu to easily access [SoundVolumeView](https://www.nirsoft.net/utils/sound_volume_view.html), Windows sound settings, and old style Windows sound settings.
-* Provides a menu to set the default audio format.
 * Provides a menu to set audio device exclusivity.
-* Provides a menu to change speaker configurations between Stereo, 5.1 and 7.1.
 * Provides a shortcut to open Windows Volume Mixer to control application volumes.
 * Windows + Alt + S shortcut can be used to open the tray menu below the mouse pointer.
 * Tray icon changes depending on which spatial audio format is in use.
